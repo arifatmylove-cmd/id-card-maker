@@ -3,166 +3,259 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_surface"
+    android:background="#E8EAF6"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="16dp">
 
-        <TextView
-            android:id="@+id/tvFormTitle"
-            android:layout_width="wrap_content"
+        <!-- Form header card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Enter Details"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:textColor="@color/text_primary"
-            android:layout_marginBottom="4dp" />
-
-        <TextView
-            android:id="@+id/tvFormSubtitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="14sp"
-            android:textColor="@color/text_secondary"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#0D47A1">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="14dp">
+                <TextView
+                    android:id="@+id/tvFormTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Enter Your Details"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF" />
+                <TextView
+                    android:id="@+id/tvFormSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="13sp"
+                    android:textColor="#BBDEFB"
+                    android:layout_marginTop="2dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
         <!-- Photo Section -->
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="📷  Photo" android:textSize="16sp" android:textStyle="bold"
-            android:textColor="@color/text_primary" android:layout_marginBottom="8dp"/>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardPhoto"
-            android:layout_width="140dp"
-            android:layout_height="170dp"
-            android:layout_gravity="center_horizontal"
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
             app:cardCornerRadius="12dp"
-            app:strokeColor="@color/primary"
-            app:strokeWidth="2dp"
-            app:cardElevation="4dp"
-            android:layout_marginBottom="8dp">
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="#FFFFFF">
 
-            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-                <ImageView
-                    android:id="@+id/ivPhoto"
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp" android:gravity="center_horizontal">
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="📷  Passport Photo"
+                    android:textSize="15sp" android:textStyle="bold"
+                    android:textColor="#0D47A1"
+                    android:layout_marginBottom="12dp"/>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPhoto"
+                    android:layout_width="130dp"
+                    android:layout_height="160dp"
+                    app:cardCornerRadius="10dp"
+                    app:strokeColor="#1565C0"
+                    app:strokeWidth="2dp"
+                    app:cardElevation="4dp"
+                    android:layout_marginBottom="10dp">
+
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:background="#E3F2FD">
+                        <ImageView
+                            android:id="@+id/ivPhoto"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop" />
+                        <LinearLayout
+                            android:id="@+id/tvPhotoHint"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="👤" android:textSize="40sp" android:gravity="center"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Tap to add photo"
+                                android:textColor="#1565C0" android:textSize="13sp" android:gravity="center"/>
+                        </LinearLayout>
+                    </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnChangePhoto"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="Upload from Gallery"
+                    app:strokeColor="#1565C0"
+                    android:textColor="#1565C0" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Personal Information Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📝  Personal Information"
+                    android:textSize="15sp" android:textStyle="bold"
+                    android:textColor="#0D47A1"
+                    android:layout_marginBottom="14dp"/>
+
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop" />
-                <TextView
-                    android:id="@+id/tvPhotoHint"
+                    android:layout_height="wrap_content"
+                    android:hint="First Name"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxStrokeColor="#1565C0"
+                    app:boxStrokeWidth="2dp"
+                    app:hintTextColor="#1565C0"
+                    app:boxCornerRadiusTopStart="10dp"
+                    app:boxCornerRadiusTopEnd="10dp"
+                    app:boxCornerRadiusBottomStart="10dp"
+                    app:boxCornerRadiusBottomEnd="10dp"
+                    android:layout_marginBottom="14dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etFirstName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#111111"
+                        android:textColorHint="#888888"
+                        android:inputType="textPersonName|textCapWords"
+                        android:background="@null"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:text="Tap to\nadd photo"
-                    android:gravity="center"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp" />
-            </FrameLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    android:layout_height="wrap_content"
+                    android:hint="Last Name / Surname"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxStrokeColor="#1565C0"
+                    app:boxStrokeWidth="2dp"
+                    app:hintTextColor="#1565C0"
+                    app:boxCornerRadiusTopStart="10dp"
+                    app:boxCornerRadiusTopEnd="10dp"
+                    app:boxCornerRadiusBottomStart="10dp"
+                    app:boxCornerRadiusBottomEnd="10dp"
+                    android:layout_marginBottom="14dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etLastName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#111111"
+                        android:textColorHint="#888888"
+                        android:inputType="textPersonName|textCapWords"
+                        android:background="@null"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnChangePhoto"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:text="Upload from Gallery"
-            android:layout_marginBottom="24dp" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Date of Birth (DD-MM-YYYY)"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:endIconMode="custom"
+                    app:endIconDrawable="@android:drawable/ic_menu_today"
+                    app:boxStrokeColor="#1565C0"
+                    app:boxStrokeWidth="2dp"
+                    app:hintTextColor="#1565C0"
+                    app:boxCornerRadiusTopStart="10dp"
+                    app:boxCornerRadiusTopEnd="10dp"
+                    app:boxCornerRadiusBottomStart="10dp"
+                    app:boxCornerRadiusBottomEnd="10dp"
+                    android:layout_marginBottom="6dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etDob"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#111111"
+                        android:textColorHint="#888888"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:background="@null"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Name Fields -->
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="📝  Personal Information" android:textSize="16sp" android:textStyle="bold"
-            android:textColor="@color/text_primary" android:layout_marginBottom="12dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
-        <com.google.android.material.textfield.TextInputLayout
+        <!-- Gender Card -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="First Name"
-            app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_marginBottom="12dp">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etFirstName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textPersonName|textCapWords" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="#FFFFFF">
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Last Name / Surname"
-            app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_marginBottom="12dp">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etLastName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textPersonName|textCapWords" />
-        </com.google.android.material.textfield.TextInputLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Date of Birth"
-            app:endIconMode="custom"
-            app:endIconDrawable="@android:drawable/ic_menu_today"
-            app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_marginBottom="16dp">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etDob"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="DD-MM-YYYY"
-                android:focusable="false"
-                android:clickable="true" />
-        </com.google.android.material.textfield.TextInputLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="⚧  Gender"
+                    android:textSize="15sp" android:textStyle="bold"
+                    android:textColor="#0D47A1"
+                    android:layout_marginBottom="10dp"/>
 
-        <!-- Gender -->
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Gender" android:textSize="14sp" android:textColor="@color/text_secondary"
-            android:layout_marginBottom="8dp"/>
+                <com.google.android.material.chip.ChipGroup
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
 
-        <com.google.android.material.chip.ChipGroup
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="32dp">
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipMale"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="♂  Male"
+                        android:textColor="#FFFFFF"
+                        android:checkable="true"
+                        android:checked="true"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        app:chipBackgroundColor="@color/selector_chip_bg"
+                        app:chipStrokeColor="#1565C0"
+                        app:chipStrokeWidth="1.5dp"/>
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipMale"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="♂ Male"
-                android:checkable="true"
-                android:checked="true"
-                style="@style/Widget.MaterialComponents.Chip.Choice" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFemale"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="♀  Female"
+                        android:textColor="#FFFFFF"
+                        android:checkable="true"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        app:chipBackgroundColor="@color/selector_chip_bg"
+                        app:chipStrokeColor="#1565C0"
+                        app:chipStrokeWidth="1.5dp"/>
+                </com.google.android.material.chip.ChipGroup>
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipFemale"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="♀ Female"
-                android:checkable="true"
-                style="@style/Widget.MaterialComponents.Chip.Choice" />
-        </com.google.android.material.chip.ChipGroup>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGenerate"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="54dp"
             android:text="✦  Generate ID Card"
             android:textSize="17sp"
             android:textStyle="bold"
-            app:cornerRadius="28dp"
-            app:backgroundTint="@color/primary" />
+            android:textColor="#FFFFFF"
+            app:cornerRadius="27dp"
+            app:backgroundTint="#0D47A1"
+            android:layout_marginBottom="16dp"/>
 
     </LinearLayout>
 </ScrollView>
