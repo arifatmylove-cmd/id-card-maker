@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="🇳🇬 Nigeria NIN Slip, PVC, Passport"
+        android:textColor="#EEFFFFFF" android:textSize="14sp" android:layout_marginBottom="4dp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="🇬🇧 UK Driving Licence &amp; Residence Permit"
+        android:textColor="#EEFFFFFF" android:textSize="14sp" android:layout_marginBottom="4dp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="🇺🇸 USA Driver's License &amp; Passport Card"
+        android:textColor="#EEFFFFFF" android:textSize="14sp" android:layout_marginBottom="4dp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="🇬🇭 Ghana Card  🇰🇪 Kenya ID  🇿🇦 SA Smart ID"
+        android:textColor="#EEFFFFFF" android:textSize="14sp" android:layout_marginBottom="4dp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="🇮🇳 Aadhaar  🇫🇷 France  🇩🇪 Germany  🇦🇪 UAE"
+        android:textColor="#EEFFFFFF" android:textSize="14sp"/>
+</LinearLayout>

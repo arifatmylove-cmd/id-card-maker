@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- ID Card shape -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M20,36 C20,30 25,26 30,26 L78,26 C83,26 88,30 88,36 L88,72 C88,78 83,82 78,82 L30,82 C25,82 20,78 20,72 Z" />
+    <!-- Card stripe -->
+    <path
+        android:fillColor="#E6B800"
+        android:pathData="M20,42 L88,42 L88,50 L20,50 Z" />
+    <!-- Photo placeholder box -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,54 L46,54 L46,76 L28,76 Z" />
+    <!-- Text lines -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,58 L82,58 L82,61 L52,61 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,65 L78,65 L78,68 L52,68 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,72 L72,72 L72,75 L52,75 Z" />
+</vector>

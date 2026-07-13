@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.idcardmaker.ui.HomeFragment"
+        android:label="ID Card Maker"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_country"
+            app:destination="@id/countrySelectFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/countrySelectFragment"
+        android:name="com.idcardmaker.ui.CountrySelectFragment"
+        android:label="Select Country"
+        tools:layout="@layout/fragment_country_select">
+        <action
+            android:id="@+id/action_country_to_idtype"
+            app:destination="@id/idTypeSelectFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/idTypeSelectFragment"
+        android:name="com.idcardmaker.ui.IdTypeSelectFragment"
+        android:label="Select ID Type"
+        tools:layout="@layout/fragment_id_type_select">
+        <argument
+            android:name="country_code"
+            app:argType="string"
+            android:defaultValue="" />
+        <action
+            android:id="@+id/action_idtype_to_details"
+            app:destination="@id/detailsInputFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailsInputFragment"
+        android:name="com.idcardmaker.ui.DetailsInputFragment"
+        android:label="Enter Details"
+        tools:layout="@layout/fragment_details_input">
+        <argument
+            android:name="country_code"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="id_type_id"
+            app:argType="string"
+            android:defaultValue="" />
+        <action
+            android:id="@+id/action_details_to_preview"
+            app:destination="@id/previewFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/previewFragment"
+        android:name="com.idcardmaker.ui.PreviewFragment"
+        android:label="Your ID Card"
+        tools:layout="@layout/fragment_preview">
+        <argument android:name="country_code" app:argType="string" android:defaultValue="" />
+        <argument android:name="id_type_id" app:argType="string" android:defaultValue="" />
+        <argument android:name="first_name" app:argType="string" android:defaultValue="" />
+        <argument android:name="last_name" app:argType="string" android:defaultValue="" />
+        <argument android:name="dob" app:argType="string" android:defaultValue="" />
+        <argument android:name="gender" app:argType="string" android:defaultValue="" />
+        <argument android:name="photo_uri" app:argType="string" android:defaultValue="" />
+    </fragment>
+
+</navigation>
